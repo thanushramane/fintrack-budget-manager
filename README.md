@@ -1,28 +1,21 @@
-# FinTrack — Budget manager
-A local personal finance dashboard built with Java 21, Spring Boot, React, Chart.js and relational databases. AI-assisted implementation for learning and interview preparation.
+# FinTrack — Personal budget manager (JavaScript edition)
+
+AI-assisted learning portfolio for CDA internships. React, HTML, CSS, JavaScript, Node.js, Express and JSON file persistence.
 
 ## Features
-Track income and expenses, filter transactions by month and type, edit/delete transactions, analyse spending by category and set a per-month budget. Amounts are stored as integer euro cents instead of floating-point numbers. Budget limits are stored in the browser's localStorage; transactions are stored in the database.
+Track income and expenses, filter by month and type, edit/delete transactions, analyse spending with CSS charts and manage monthly budgets. Both transactions and budgets persist in the local server's JSON file. Amounts are represented in integer euro cents.
 
-## Quick start (Java 21, Maven 3.9+, Node 22+)
+## Run locally (Node.js 22+)
 ```bash
-cd frontend
 npm ci
 npm test
 npm run build
-cd ..
-mkdir -p src/main/resources/static
-cp -r frontend/dist/. src/main/resources/static/
-mvn test
-mvn spring-boot:run
+npm start
 ```
-Open http://localhost:8080. The default H2 database is saved locally in data/. For PostgreSQL, create a local .env file with DB_PASSWORD set to a strong password then run `docker compose up --build`.
+Open http://localhost:3001. Use npm run server and npm run dev in separate terminals for hot reload. Docker: docker compose up --build; a named volume preserves the data.
 
-## Architecture
-React → REST controller → Spring Data JPA repository → H2 or PostgreSQL. `Transaction` has an integer id, description, type, amountCents, category and date. The REST API supports GET and POST /api/transactions, PUT and DELETE /api/transactions/{id}. Bean Validation rejects invalid input.
-
-## Interview notes
-Explain JPA, dependency injection, input validation, HTTP status codes, the difference between H2 and PostgreSQL, and using integer cents to represent money. Tests cover CRUD, invalid input and JavaScript money calculations. This is a local single-user demo; there is no authentication or production deployment. Do not expose it publicly or enter real confidential financial data.
+## API and architecture
+React → Express → data/store.json. GET/POST /api/transactions, PUT/DELETE /api/transactions/:id, GET/PUT /api/budgets/:month. The server validates cents, category and calendar dates; the JSON repository atomically replaces the data file. This is a local single-user demo, not financial advice or a production service. No authentication or database concurrency; use fictional data. GitHub Pages cannot host the Node backend.
 
 ## Français
-FinTrack est une application de gestion budgétaire personnelle. Elle permet de saisir des transactions, visualiser le solde et les dépenses par catégorie, filtrer par mois et définir un budget mensuel. Le backend Spring Boot expose une API REST et utilise JPA ; le stockage local H2 peut être remplacé par PostgreSQL via Docker Compose. Les montants sont enregistrés en centimes. Les budgets sont conservés dans le navigateur. Voir les commandes ci-dessus pour lancer les tests et l'application. Démonstration monoposte, sans authentification.
+FinTrack est une application de gestion budgétaire en React et Node.js. Elle permet de saisir des revenus et dépenses, afficher le solde, filtrer par mois et type, analyser les dépenses par catégorie et définir un budget mensuel. Les montants sont enregistrés en centimes et les données conservées dans un fichier JSON. Exécuter npm ci, npm test, npm run build puis npm start ; ouvrir http://localhost:3001. L'ancienne version Java/PostgreSQL reste accessible dans l'historique Git. Démonstration monoposte sans authentification : utiliser uniquement des données fictives.
