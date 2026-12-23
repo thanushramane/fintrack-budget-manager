@@ -1,0 +1,1 @@
+{"name":"fintrack-ui","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test"},"dependencies":{"react":"^19.1.0","react-dom":"^19.1.0","chart.js":"^4.4.9"},"devDependencies":{"vite":"^6.3.5"}}
